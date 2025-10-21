@@ -1,0 +1,56 @@
+-- Use the existing database
+USE college_db;
+
+-- 1️⃣ COUNT() - Count total number of students
+SELECT COUNT(*) AS Total_Students
+FROM Students;
+
+-- 2️⃣ AVG() - Calculate average marks of all students
+SELECT AVG(Marks) AS Average_Marks
+FROM Students;
+
+-- 3️⃣ MAX() and MIN() - Find highest and lowest marks
+SELECT MAX(Marks) AS Highest_Mark, MIN(Marks) AS Lowest_Mark
+FROM Students;
+
+-- 4️⃣ GROUP BY with COUNT() - Count number of students per department
+SELECT Department, COUNT(*) AS Total
+FROM Students
+GROUP BY Department;
+
+-- 5️⃣ ORDER BY - Display students in descending order of marks
+SELECT * FROM Students
+ORDER BY Marks DESC;
+
+-- 6️⃣ LIKE - Find students whose names start with 'S'
+SELECT * FROM Students
+WHERE StudentName LIKE 'S%';
+
+-- 7️⃣ BETWEEN - Find students with marks between 80 and 90
+SELECT * FROM Students
+WHERE Marks BETWEEN 80 AND 90;
+
+-- 8️⃣ DISTINCT - Show distinct departments
+SELECT DISTINCT Department
+FROM Students;
+
+-- 9️⃣ ALTER TABLE - Add a new column to store city names
+ALTER TABLE Students
+ADD COLUMN City VARCHAR(30);
+
+-- Update city names for demonstration
+UPDATE Students
+SET City = CASE
+    WHEN Department = 'CSE' THEN 'Hyderabad'
+    WHEN Department = 'ECE' THEN 'Chennai'
+    WHEN Department = 'IT' THEN 'Bangalore'
+END;
+
+-- 🔟 CASE - Categorize students based on marks
+SELECT StudentName, Marks,
+CASE
+    WHEN Marks >= 90 THEN 'Excellent'
+    WHEN Marks >= 80 THEN 'Good'
+    ELSE 'Average'
+END AS Performance
+FROM Students;

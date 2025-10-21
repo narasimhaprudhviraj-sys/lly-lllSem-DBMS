@@ -1,0 +1,34 @@
+USE aditya_university;
+
+CREATE TABLE Department (
+  dept_id INT,
+  dept_name VARCHAR(20)
+);
+
+INSERT INTO Department VALUES
+(1, 'AIML'),
+(2, 'CSE'),
+(3, 'ECE');
+
+CREATE TABLE Student (
+  id INT,
+  name VARCHAR(20),
+  dept_id INT,
+  marks INT
+);
+
+INSERT INTO Student VALUES
+(101, 'Kailash', 1, 85),
+(102, 'Vinay', 1, 90),
+(103, 'Arjun', 2, 75),
+(104, 'Sairam', 2, 88),
+(105, 'Varun', 3, 70);
+
+-- Correlated subquery: Find students who have marks greater than the average marks of their department
+SELECT name, dept_id, marks
+FROM Student s1
+WHERE marks > (
+  SELECT AVG(s2.marks)
+  FROM Student s2
+  WHERE s1.dept_id = s2.dept_id
+);

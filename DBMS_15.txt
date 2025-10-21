@@ -1,0 +1,14 @@
+USE aditya_university;
+
+CREATE TABLE Student (
+  id VARCHAR(10),
+  name VARCHAR(20),
+  department VARCHAR(20)
+);
+
+INSERT INTO Student (id, name, department) VALUES
+('S1', 'Kailash', 'AIML'),
+('S2', 'Vinay', 'CSE'),
+('S3', 'Arjun', 'ECE');
+
+SELECT * FROM Student;

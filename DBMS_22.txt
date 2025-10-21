@@ -1,0 +1,51 @@
+USE aditya_university;
+
+-- Sample tables
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(50),
+    Major VARCHAR(50)
+);
+
+CREATE TABLE Courses (
+    CourseID INT PRIMARY KEY,
+    CourseName VARCHAR(50),
+    Credits INT
+);
+
+CREATE TABLE Enrollments (
+    StudentID INT,
+    CourseID INT,
+    EnrollmentDate DATE,
+    PRIMARY KEY (StudentID, CourseID),
+    FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+    FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+);
+
+-- ========================
+-- 1) Retrieve all students and their majors
+-- ========================
+SELECT StudentName, Major
+FROM Students;
+
+-- ========================
+-- 2) List all courses along with the number of credits
+-- ========================
+SELECT CourseName, Credits
+FROM Courses;
+
+-- ========================
+-- 3) Count the number of students enrolled in each course
+-- ========================
+SELECT C.CourseName, COUNT(E.StudentID) AS StudentCount
+FROM Courses C
+LEFT JOIN Enrollments E ON C.CourseID = E.CourseID
+GROUP BY C.CourseID, C.CourseName;
+
+-- ========================
+-- 4) Find students enrolled after '2024-01-01'
+-- ========================
+SELECT S.StudentName, E.CourseID, E.EnrollmentDate
+FROM Students S
+INNER JOIN Enrollments E ON S.StudentID = E.StudentID
+WHERE E.EnrollmentDate > '2024-01-01';

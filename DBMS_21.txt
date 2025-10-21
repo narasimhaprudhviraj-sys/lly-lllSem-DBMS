@@ -1,0 +1,41 @@
+USE aditya_university;
+
+-- Create sample tables
+CREATE TABLE Student (
+    id INT PRIMARY KEY,
+    name VARCHAR(30),
+    department_id INT
+);
+
+CREATE TABLE Department (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(30)
+);
+
+-- Insert sample records
+INSERT INTO Student VALUES
+(1, 'Kailash', 101),
+(2, 'Aditya', 102),
+(3, 'Ravi', 103),
+(4, 'Sita', 101);
+
+INSERT INTO Department VALUES
+(101, 'CSE'),
+(102, 'ECE'),
+(103, 'EEE');
+
+-- ========================
+-- NATURAL JOIN
+-- ========================
+-- Automatically joins tables based on columns with the same name
+SELECT *
+FROM Student
+NATURAL JOIN Department;
+
+-- ========================
+-- CROSS JOIN
+-- ========================
+-- Produces all possible combinations of rows from both tables
+SELECT *
+FROM Student
+CROSS JOIN Department;

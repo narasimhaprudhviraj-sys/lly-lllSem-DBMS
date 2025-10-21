@@ -1,0 +1,57 @@
+-- ===========================================
+-- Combined MySQL Script (6 Operations)
+-- ===========================================
+
+-- 1️⃣ CREATE USER and GRANT PRIVILEGES
+CREATE USER 'lab_user'@'localhost' IDENTIFIED BY 'StrongP@ss123';
+GRANT SELECT, INSERT, UPDATE ON college_db.* TO 'lab_user'@'localhost';
+FLUSH PRIVILEGES;
+
+-- 2️⃣ REVOKE PRIVILEGES and DROP USER
+REVOKE SELECT, INSERT, UPDATE ON college_db.* FROM 'lab_user'@'localhost';
+DROP USER IF EXISTS 'lab_user'@'localhost';
+FLUSH PRIVILEGES;
+
+-- 3️⃣ BACKUP DATABASE (run this in terminal, not MySQL client)
+-- Command to export database:
+-- mysqldump -u root -p college_db > /path/to/college_db_dump.sql
+
+-- 4️⃣ RESTORE DATABASE (run this in terminal, not MySQL client)
+-- Commands to restore:
+-- mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS college_db;"
+-- mysql -u root -p college_db < /path/to/college_db_dump.sql
+
+-- 5️⃣ LOAD CSV DATA INTO TABLE
+-- Make sure the CSV file has columns in this order:
+-- StudentID, StudentName, Department, Marks, City
+LOAD DATA LOCAL INFILE '/path/to/students.csv'
+INTO TABLE Students
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 LINES
+(StudentID, StudentName, Department, Marks, City);
+
+-- 6️⃣ CREATE EVENT (Scheduled Weekly Bonus Marks)
+-- Enable event scheduler if not already ON
+SET GLOBAL event_scheduler = ON;
+
+-- Create weekly event to increase marks
+DELIMITER //
+CREATE EVENT IF NOT EXISTS weekly_bonus_marks
+ON SCHEDULE EVERY 1 WEEK
+STARTS CURRENT_TIMESTAMP
+DO
+BEGIN
+    UPDATE Students
+    SET Marks = Marks + 1
+    WHERE Marks < 100;  -- avoid exceeding 100 marks
+END //
+DELIMITER ;
+
+-- To drop event later if needed:
+-- DROP EVENT IF EXISTS weekly_bonus_marks;
+
+-- ===========================================
+-- End of Script
+-- ===========================================

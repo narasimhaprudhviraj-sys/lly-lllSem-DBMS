@@ -1,0 +1,122 @@
+CREATE TABLE Student (
+  id VARCHAR(10),
+  name VARCHAR(20),
+  department VARCHAR(20)
+);
+
+INSERT INTO Student (id, name, department) VALUES
+('DBMS 1','Kailash','AIML'),
+('DBMS 2','DSP','AIML'),
+('DBMS 3','Vinay','CSE'),
+('DBMS 4','Narasimha','CSE'),
+('OS 1','Sairam','AIML'),
+('OS 2','Santosh','AIML'),
+('OS 3','Charan','CSE'),
+('OS 4','Arjun','CSE'),
+('DS 1','Varun','AIML');
+
+CREATE TABLE Course (
+  id VARCHAR(10),
+  course_id INT,
+  course_name VARCHAR(20)
+);
+
+INSERT INTO Course (id, course_id, course_name) VALUES
+('DBMS 1',1,'AIML'),
+('DBMS 2',1,'AIML'),
+('DBMS 3',1,'CSE'),
+('DBMS 4',1,'CSE'),
+('OS 1',2,'AIML'),
+('OS 2',2,'AIML'),
+('OS 3',2,'CSE'),
+('OS 4',2,'CSE'),
+('DS 1',5,'TT');
+
+-- ==========================================
+-- STEP 2: DISPLAY DATA
+-- ==========================================
+SELECT * FROM Student;
+SELECT * FROM Course;
+
+-- ==========================================
+-- STEP 3: INNER JOIN (Common records)
+-- ==========================================
+SELECT 
+  'INTERSECTION (Common Records)' AS Operation,
+  Student.id, 
+  Student.name, 
+  Student.department,
+  Course.course_name
+FROM 
+  Student
+INNER JOIN 
+  Course
+ON 
+  Student.id = Course.id;
+
+-- ==========================================
+-- STEP 4: FULL OUTER JOIN (via UNION of LEFT & RIGHT JOIN)
+-- ==========================================
+SELECT 'FULL OUTER JOIN (ALL RECORDS)' AS Operation;
+SELECT 
+  Student.id, 
+  Student.name, 
+  Course.course_name
+FROM 
+  Student 
+LEFT JOIN 
+  Course 
+ON 
+  Student.id = Course.id
+
+UNION
+
+SELECT 
+  Student.id, 
+  Student.name, 
+  Course.course_name
+FROM 
+  Student 
+RIGHT JOIN 
+  Course 
+ON 
+  Student.id = Course.id;
+
+-- ==========================================
+-- STEP 5: DIFFERENCE OPERATIONS
+-- ==========================================
+
+-- (A - B) → Students who are not in Course table
+SELECT 
+  'DIFFERENCE (Student - Course)' AS Operation,
+  Student.id, 
+  Student.name, 
+  Student.department
+FROM 
+  Student
+LEFT JOIN 
+  Course
+ON 
+  Student.id = Course.id
+WHERE 
+  Course.id IS NULL;
+
+-- (B - A) → Courses not linked to any student
+SELECT 
+  'DIFFERENCE (Course - Student)' AS Operation,
+  Course.id, 
+  Course.course_name
+FROM 
+  Course
+LEFT JOIN 
+  Student
+ON 
+  Course.id = Student.id
+WHERE 
+  Student.id IS NULL;
+
+-- ==========================================
+-- STEP 6: CHECK TABLE STRUCTURE
+-- ==========================================
+DESC Student;
+DESC Course;

@@ -1,0 +1,27 @@
+-- Example: Student table storing DeptName violates 3NF
+CREATE TABLE Students_2NF_violation (
+    StudentID INT,
+    StudentName VARCHAR(50),
+    DepartmentName VARCHAR(50),
+    DepartmentHead VARCHAR(50)  -- Depends on DeptName, not PK
+);
+
+-- Correct 3NF: Separate department table
+CREATE TABLE Departments_3NF (
+    DepartmentName VARCHAR(50) PRIMARY KEY,
+    DepartmentHead VARCHAR(50)
+);
+
+CREATE TABLE Students_3NF (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(50),
+    DepartmentName VARCHAR(50),
+    FOREIGN KEY (DepartmentName) REFERENCES Departments_3NF(DepartmentName)
+);
+
+INSERT INTO Departments_3NF VALUES
+('CSE', 'Dr. A'), ('ECE', 'Dr. B');
+
+INSERT INTO Students_3NF VALUES
+(1, 'Rahul', 'CSE'),
+(2, 'Priya', 'ECE');

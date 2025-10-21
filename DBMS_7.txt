@@ -1,0 +1,18 @@
+-- 1NF: Single table with atomic values
+CREATE TABLE Student_Courses_1NF (
+    StudentID INT,
+    StudentName VARCHAR(50),
+    Courses VARCHAR(100)  -- Not atomic (list of courses) — violates 1NF
+);
+
+-- Correct 1NF: Split courses into separate rows
+CREATE TABLE Student_Courses_1NF_Corrected (
+    StudentID INT,
+    StudentName VARCHAR(50),
+    CourseName VARCHAR(50)
+);
+
+INSERT INTO Student_Courses_1NF_Corrected VALUES
+(1, 'Rahul', 'Math'),
+(1, 'Rahul', 'Physics'),
+(2, 'Priya', 'Chemistry');

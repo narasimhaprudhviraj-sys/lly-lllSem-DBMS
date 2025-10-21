@@ -1,0 +1,87 @@
+-- Use the existing database
+USE college_db;
+
+-- 1️⃣ CREATE TABLE for storing student logs (for trigger demo)
+CREATE TABLE Student_Log (
+    LogID INT AUTO_INCREMENT PRIMARY KEY,
+    Action VARCHAR(50),
+    StudentName VARCHAR(50),
+    LogTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2️⃣ CREATE TRIGGER - Logs every time a new student is inserted
+DELIMITER //
+CREATE TRIGGER after_student_insert
+AFTER INSERT ON Students
+FOR EACH ROW
+BEGIN
+    INSERT INTO Student_Log (Action, StudentName)
+    VALUES ('Inserted', NEW.StudentName);
+END //
+DELIMITER ;
+
+-- Test trigger
+INSERT INTO Students (StudentID, StudentName, Department, Marks, City)
+VALUES (10, 'Kiran', 'CSE', 89, 'Hyderabad');
+
+-- 3️⃣ CREATE VIEW - Show only students above 85 marks
+CREATE VIEW HighScorers AS
+SELECT StudentName, Department, Marks
+FROM Students
+WHERE Marks > 85;
+
+-- 4️⃣ SELECT from the created view
+SELECT * FROM HighScorers;
+
+-- 5️⃣ CREATE TABLE with CHECK CONSTRAINT
+CREATE TABLE Fees (
+    FeeID INT,
+    StudentID INT,
+    Amount DECIMAL(10,2),
+    CHECK (Amount > 0)
+);
+
+INSERT INTO Fees VALUES
+(1, 1, 25000.00),
+(2, 2, 30000.00);
+
+-- 6️⃣ START TRANSACTION - Demonstrate COMMIT and ROLLBACK
+START TRANSACTION;
+UPDATE Students SET Marks = Marks + 2 WHERE Department = 'CSE';
+ROLLBACK;   -- Undo changes
+
+START TRANSACTION;
+UPDATE Students SET Marks = Marks + 2 WHERE Department = 'CSE';
+COMMIT;     -- Save changes
+
+-- 7️⃣ CREATE FUNCTION - Calculate grade based on marks
+DELIMITER //
+CREATE FUNCTION GetGrade(marks INT)
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+    DECLARE grade VARCHAR(20);
+    IF marks >= 90 THEN
+        SET grade = 'A';
+    ELSEIF marks >= 80 THEN
+        SET grade = 'B';
+    ELSE
+        SET grade = 'C';
+    END IF;
+    RETURN grade;
+END //
+DELIMITER ;
+
+-- 8️⃣ Use FUNCTION in SELECT statement
+SELECT StudentName, Marks, GetGrade(Marks) AS Grade
+FROM Students;
+
+-- 9️⃣ CREATE TEMPORARY TABLE - Store top students temporarily
+CREATE TEMPORARY TABLE TopStudents AS
+SELECT StudentName, Marks FROM Students
+WHERE Marks > 85;
+
+SELECT * FROM TopStudents;
+
+-- 🔟 DROP TRIGGER - Remove the trigger after testing
+DROP TRIGGER IF EXISTS after_student_insert;

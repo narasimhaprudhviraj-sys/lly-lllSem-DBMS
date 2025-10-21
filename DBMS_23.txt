@@ -1,0 +1,76 @@
+USE aditya_university;
+
+-- ========================
+-- Tables Creation
+-- ========================
+CREATE TABLE Instructors (
+    InstructorID INT PRIMARY KEY,
+    InstructorName VARCHAR(50),
+    Phone VARCHAR(15)
+);
+
+CREATE TABLE Courses (
+    CourseID INT PRIMARY KEY,
+    CourseName VARCHAR(50),
+    Credits INT
+);
+
+CREATE TABLE Course_Instructors (
+    CourseID INT,
+    InstructorID INT,
+    PRIMARY KEY (CourseID, InstructorID),
+    FOREIGN KEY (CourseID) REFERENCES Courses(CourseID),
+    FOREIGN KEY (InstructorID) REFERENCES Instructors(InstructorID)
+);
+
+-- ========================
+-- Insert Sample Data
+-- ========================
+-- Instructors
+INSERT INTO Instructors VALUES
+(1, 'Dr. Smith', '9876543210'),
+(2, 'Prof. Johnson', '9123456780'),
+(3, 'Dr. Lee', '9988776655');
+
+-- Courses
+INSERT INTO Courses VALUES
+(101, 'Introduction to Programming', 4),
+(102, 'Data Structures', 3),
+(103, 'Database Systems', 4),
+(104, 'Operating Systems', 3);
+
+-- Course_Instructors
+INSERT INTO Course_Instructors VALUES
+(101, 1),
+(102, 2),
+(103, 1),
+(104, 3),
+(101, 3);  -- Multiple instructors for the same course
+
+-- ========================
+-- Queries
+-- ========================
+
+-- 1) Number of courses taught by each instructor
+SELECT I.InstructorName, COUNT(CI.CourseID) AS CoursesTaught
+FROM Instructors I
+LEFT JOIN Course_Instructors CI ON I.InstructorID = CI.InstructorID
+GROUP BY I.InstructorID, I.InstructorName;
+
+-- 2) Courses with more than 3 credits
+SELECT CourseName, Credits
+FROM Courses
+WHERE Credits > 3;
+
+-- 3) Courses along with their instructor names
+SELECT C.CourseName, I.InstructorName
+FROM Courses C
+INNER JOIN Course_Instructors CI ON C.CourseID = CI.CourseID
+INNER JOIN Instructors I ON CI.InstructorID = I.InstructorID;
+
+-- 4) Instructors teaching 'Introduction to Programming'
+SELECT I.InstructorName
+FROM Instructors I
+INNER JOIN Course_Instructors CI ON I.InstructorID = CI.InstructorID
+INNER JOIN Courses C ON CI.CourseID = C.CourseID
+WHERE C.CourseName = 'Introduction to Programming';

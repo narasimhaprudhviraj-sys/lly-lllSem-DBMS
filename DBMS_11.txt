@@ -1,0 +1,23 @@
+-- Example: Student, Project, Instructor table may have redundancy
+CREATE TABLE Student_Project_Instructor_5NF (
+    StudentID INT,
+    ProjectID INT,
+    InstructorID INT
+);
+
+-- Correct 5NF: Decompose into three tables
+CREATE TABLE Student_Project_5NF (
+    StudentID INT,
+    ProjectID INT
+);
+
+CREATE TABLE Project_Instructor_5NF (
+    ProjectID INT,
+    InstructorID INT
+);
+
+INSERT INTO Student_Project_5NF VALUES
+(1, 201), (2, 202);
+
+INSERT INTO Project_Instructor_5NF VALUES
+(201, 301), (202, 302);

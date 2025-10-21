@@ -1,0 +1,49 @@
+USE aditya_university;
+
+-- Sample table
+CREATE TABLE Student (
+    id INT PRIMARY KEY,
+    name VARCHAR(30),
+    department VARCHAR(30),
+    marks INT
+);
+
+-- Insert initial records
+INSERT INTO Student VALUES
+(1, 'Kailash', 'CSE', 85),
+(2, 'Aditya', 'ECE', 75),
+(3, 'Ravi', 'EEE', 65);
+
+-- ========================
+-- TCL COMMANDS EXAMPLES
+-- ========================
+
+-- 1. START a transaction
+START TRANSACTION;
+
+-- Insert a new student
+INSERT INTO Student VALUES (4, 'Sita', 'CSE', 90);
+
+-- Update marks
+UPDATE Student SET marks = 95 WHERE name = 'Kailash';
+
+-- Create a SAVEPOINT
+SAVEPOINT BeforeDelete;
+
+-- Delete a student
+DELETE FROM Student WHERE id = 2;
+
+-- Check current data (still uncommitted)
+SELECT * FROM Student;
+
+-- ROLLBACK to the SAVEPOINT (undo only the DELETE)
+ROLLBACK TO SAVEPOINT BeforeDelete;
+
+-- Check data after rollback to savepoint
+SELECT * FROM Student;
+
+-- COMMIT the transaction (make INSERT and UPDATE permanent)
+COMMIT;
+
+-- Final data check
+SELECT * FROM Student;

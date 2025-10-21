@@ -1,0 +1,62 @@
+-- Use the existing database
+USE college_db;
+
+-- 1️⃣ CREATE another table for Courses
+CREATE TABLE Courses (
+    CourseID INT,
+    CourseName VARCHAR(50),
+    Department VARCHAR(30)
+);
+
+-- Insert data into Courses table
+INSERT INTO Courses VALUES
+(101, 'Database Systems', 'CSE'),
+(102, 'Digital Electronics', 'ECE'),
+(103, 'Web Development', 'IT'),
+(104, 'Data Structures', 'CSE');
+
+-- 2️⃣ INNER JOIN - Students and Courses by Department
+SELECT s.StudentName, s.Department, c.CourseName
+FROM Students s
+INNER JOIN Courses c
+ON s.Department = c.Department;
+
+-- 3️⃣ LEFT JOIN - Display all students even if no matching course
+SELECT s.StudentName, c.CourseName
+FROM Students s
+LEFT JOIN Courses c
+ON s.Department = c.Department;
+
+-- 4️⃣ RIGHT JOIN - Display all courses even if no student enrolled
+SELECT s.StudentName, c.CourseName
+FROM Students s
+RIGHT JOIN Courses c
+ON s.Department = c.Department;
+
+-- 5️⃣ UNION - Combine names of Students and Course Names
+SELECT StudentName AS Name FROM Students
+UNION
+SELECT CourseName AS Name FROM Courses;
+
+-- 6️⃣ Subquery - Students with marks greater than average
+SELECT StudentName, Marks
+FROM Students
+WHERE Marks > (SELECT AVG(Marks) FROM Students);
+
+-- 7️⃣ EXISTS - Check if any student exists in the CSE department
+SELECT StudentName
+FROM Students s
+WHERE EXISTS (
+    SELECT * FROM Courses c
+    WHERE c.Department = s.Department AND c.Department = 'CSE'
+);
+
+-- 8️⃣ CREATE INDEX - Create an index on Marks for faster search
+CREATE INDEX idx_marks ON Students(Marks);
+
+-- 9️⃣ ADD CONSTRAINT - Add unique constraint on StudentName
+ALTER TABLE Students
+ADD CONSTRAINT unique_name UNIQUE (StudentName);
+
+-- 🔟 DROP VIEW - Remove existing view if not needed
+DROP VIEW IF EXISTS CSE_Students;

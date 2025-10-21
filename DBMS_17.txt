@@ -1,0 +1,50 @@
+USE aditya_university;
+
+-- Create a sample table
+CREATE TABLE Student (
+    id INT PRIMARY KEY,
+    name VARCHAR(30),
+    department VARCHAR(30),
+    marks INT
+);
+
+-- Insert sample records
+INSERT INTO Student VALUES
+(1, 'Kailash', 'CSE', 85),
+(2, 'Aditya', 'ECE', 75),
+(3, 'Ravi', 'EEE', 65),
+(4, 'Sita', 'CSE', 90);
+
+-- Display all students
+SELECT * FROM Student;
+
+-- ========================
+-- UPDATE Command
+-- ========================
+-- Update marks of a specific student
+UPDATE Student
+SET marks = 95
+WHERE name = 'Kailash';
+
+-- Update department for students with marks below 70
+UPDATE Student
+SET department = 'MECH'
+WHERE marks < 70;
+
+-- Verify updates
+SELECT * FROM Student;
+
+-- ========================
+-- DELETE Command
+-- ========================
+-- Delete a student with a specific id
+DELETE FROM Student
+WHERE id = 3;
+
+-- Delete students having marks less than 80
+DELETE FROM Student
+WHERE marks < 80;
+
+-- Final data check
+SELECT * FROM Student;
+

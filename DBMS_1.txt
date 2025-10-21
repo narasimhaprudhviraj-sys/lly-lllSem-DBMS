@@ -1,0 +1,64 @@
+-- 1️⃣ Create Database
+CREATE DATABASE college_db;
+
+-- 2️⃣ Use Database
+USE college_db;
+
+-- 3️⃣ Create Students Table
+CREATE TABLE Students (
+    StudentID INT,
+    StudentName VARCHAR(50),
+    Department VARCHAR(30),
+    Marks INT
+);
+
+-- 4️⃣ Insert Data into Students Table
+INSERT INTO Students VALUES
+(1, 'Rahul', 'CSE', 85),
+(2, 'Priya', 'ECE', 90),
+(3, 'Amit', 'CSE', 78),
+(4, 'Sara', 'IT', 88);
+
+-- 5️⃣ Select All Data
+SELECT * FROM Students;
+
+-- 6️⃣ Update Data
+UPDATE Students
+SET Marks = 92
+WHERE StudentName = 'Priya';
+
+-- 7️⃣ Delete a Record
+DELETE FROM Students
+WHERE StudentID = 3;
+
+-- 8️⃣ Create a View for CSE Students
+CREATE VIEW CSE_Students AS
+SELECT StudentName, Marks
+FROM Students
+WHERE Department = 'CSE';
+
+-- 9️⃣ Create Departments Table and Perform Inner Join
+CREATE TABLE Departments (
+    DeptID INT,
+    DeptName VARCHAR(30)
+);
+
+INSERT INTO Departments VALUES
+(1, 'CSE'),
+(2, 'ECE'),
+(3, 'IT');
+
+SELECT s.StudentName, d.DeptName
+FROM Students s
+INNER JOIN Departments d
+ON s.Department = d.DeptName;
+
+-- 🔟 Create and Call a Stored Procedure
+DELIMITER //
+CREATE PROCEDURE GetHighScorers()
+BEGIN
+    SELECT * FROM Students WHERE Marks > 85;
+END //
+DELIMITER ;
+
+CALL GetHighScorers();

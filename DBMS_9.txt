@@ -1,0 +1,28 @@
+-- Example: Course_Assignment table violates BCNF
+CREATE TABLE Course_Assignment_BCNF (
+    CourseID INT,
+    InstructorID INT,
+    InstructorPhone VARCHAR(20),
+    PRIMARY KEY (CourseID, InstructorID)
+    -- InstructorPhone depends on InstructorID (not PK) → violates BCNF
+);
+
+-- Correct BCNF: Separate Instructor table
+CREATE TABLE Instructors_BCNF (
+    InstructorID INT PRIMARY KEY,
+    InstructorName VARCHAR(50),
+    InstructorPhone VARCHAR(20)
+);
+
+CREATE TABLE Course_Assignment_BCNF_Corrected (
+    CourseID INT,
+    InstructorID INT,
+    PRIMARY KEY (CourseID, InstructorID),
+    FOREIGN KEY (InstructorID) REFERENCES Instructors_BCNF(InstructorID)
+);
+
+INSERT INTO Instructors_BCNF VALUES
+(1, 'Dr. X', '12345'), (2, 'Dr. Y', '67890');
+
+INSERT INTO Course_Assignment_BCNF_Corrected VALUES
+(101, 1), (102, 2);

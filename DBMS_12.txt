@@ -1,0 +1,43 @@
+ Creating and querying Views.
+-- 1. Create Students table
+CREATE TABLE Students (
+    StudentID INT,
+    Name VARCHAR(50),
+    Department VARCHAR(50),
+    Marks INT
+);
+
+-- 2. Insert sample data
+INSERT INTO Students (StudentID, Name, Department, Marks) VALUES
+(1, 'Alice', 'CS', 85),
+(2, 'Bob', 'CS', 78),
+(3, 'Charlie', 'EE', 92),
+(4, 'David', 'EE', 88),
+(5, 'Eve', 'ME', 76);
+
+-- 3. Create Views
+
+-- View of students with marks above 80
+CREATE VIEW HighScorers AS
+SELECT StudentID, Name, Department, Marks
+FROM Students
+WHERE Marks > 80;
+
+-- View of students in CS department
+CREATE VIEW CSStudents AS
+SELECT StudentID, Name, Marks
+FROM Students
+WHERE Department = 'CS';
+
+-- 4. Query Views
+
+-- Query all high scorers
+SELECT * FROM HighScorers;
+
+-- Query all CS students
+SELECT * FROM CSStudents;
+
+-- 5. Drop Views (cleanup)
+DROP VIEW HighScorers;
+DROP VIEW CSStudents;
+

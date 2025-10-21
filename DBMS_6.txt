@@ -1,0 +1,25 @@
+-- 2NF: Separate tables to remove partial dependency
+CREATE TABLE Students_2NF (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(50)
+);
+
+CREATE TABLE Courses_2NF (
+    CourseID INT PRIMARY KEY,
+    CourseName VARCHAR(50)
+);
+
+CREATE TABLE Student_Course_Enrollments_2NF (
+    StudentID INT,
+    CourseID INT,
+    PRIMARY KEY (StudentID, CourseID)
+);
+
+INSERT INTO Students_2NF VALUES
+(1, 'Rahul'), (2, 'Priya');
+
+INSERT INTO Courses_2NF VALUES
+(101, 'Math'), (102, 'Physics'), (103, 'Chemistry');
+
+INSERT INTO Student_Course_Enrollments_2NF VALUES
+(1, 101), (1, 102), (2, 103);
